@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Database Queries</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            color: #333;
+            padding: 0 2em;
+        }
+
+        header {
+            background-color: #333;
+            color: white;
+            padding: 1.5em;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2em;
+        }
+
+        .section-title {
+            font-size: 1.5em;
+            margin-bottom: 1em;
+            color: #333;
+            text-decoration: underline;
+        }
+
+        .query-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1.5em;
+            padding: 1em 0;
+        }
+
+        .query-btn {
+            padding: 1em;
+            background-color: #007BFF;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            text-align: center;
+        }
+
+        .query-btn:hover {
+            background-color: #0056b3;
+        }
+
+        #result-container {
+            padding: 2em;
+            background-color: white;
+            margin: 2em 0;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        footer {
+            text-align: center;
+            padding: 1em;
+            background-color: #333;
+            color: white;
+            border-radius: 10px;
+            margin-top: 3em;
+        }
+        
+        .query-section {
+            margin-bottom: 3em;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Football Database Queries</h1>
+    </header>
+
+    <div class="query-section">
+        <div class="section-title">Owners</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(6)">Owners of Barcelona and Their Percentages</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Players</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(1)">Display All Registered League Members</button>
+            <button class="query-btn" onclick="executeQuery(2)">Display Players</button>
+            <button class="query-btn" onclick="executeQuery(11)">Players That Play in Midfield</button>
+            <button class="query-btn" onclick="executeQuery(12)">Highest Salary in Barcelona and Name of Members</button>
+            <button class="query-btn" onclick="executeQuery(17)">Stats From Players that Played Match 1</button>
+            <button class="query-btn" onclick="executeQuery(27)">Highest Scoring Player for FCB in Match 1</button>
+            <button class="query-btn" onclick="executeQuery(29)">Players with the Highest Count of Awards</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Coaches</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(13)">Coach of Atletico Madrid with Style and Years of Experience</button>
+            <button class="query-btn" onclick="executeQuery(18)">Coach that Will Instruct Session 1</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Staff</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(3)">Display Coaches</button>
+            <button class="query-btn" onclick="executeQuery(4)">Display Staff</button>
+            <button class="query-btn" onclick="executeQuery(30)">Display Sponsors</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Teams & Leagues</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(8)">Display All Organizations</button>
+            <button class="query-btn" onclick="executeQuery(9)">Number of Teams in Spanish League</button>
+            <button class="query-btn" onclick="executeQuery(10)">All Teams That Play in Spain</button>
+            <button class="query-btn" onclick="executeQuery(21)">Order Leagues by Number of Teams Ascending</button>
+            <button class="query-btn" onclick="executeQuery(22)">Count Members of Every Team</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Events & Matches</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(14)">All Events</button>
+            <button class="query-btn" onclick="executeQuery(15)">Matches</button>
+            <button class="query-btn" onclick="executeQuery(16)">Training Sessions</button>
+            <button class="query-btn" onclick="executeQuery(20)">Where Did the First Match Happen and What's the Capacity</button>
+        </div>
+    </div>
+
+    <div class="query-section">
+        <div class="section-title">Transfers & Merchandise</div>
+        <div class="query-container">
+            <button class="query-btn" onclick="executeQuery(26)">Transfers from FCB to RM</button>
+            <button class="query-btn" onclick="executeQuery(32)">Merchandise</button>
+            <button class="query-btn" onclick="executeQuery(33)">Team with Highest Shirt Price</button>
+        </div>
+    </div>
+
+    <div id="result-container">
+        <h2>Query Result:</h2>
+        <pre id="query-result"></pre>
+    </div>
+
+
+
+    <script>
+        function executeQuery(queryId) {
+            const queryResultElement = document.getElementById("query-result");
+            switch(queryId) {
+                case 1:
+                    queryResultElement.textContent = "Executing query to display all registered league members...";
+                    break;
+                case 2:
+                    queryResultElement.textContent = "Executing query to display all players...";
+                    break;
+                case 3:
+                    queryResultElement.textContent = "Executing query to display all coaches...";
+                    break;
+                case 4:
+                    queryResultElement.textContent = "Executing query to display all staff...";
+                    break;
+                case 5:
+                    queryResultElement.textContent = "Executing query to sum all salaries in Barcelona...";
+                    break;
+                case 6:
+                    queryResultElement.textContent = "Executing query to display owners of Barcelona and their percentages...";
+                    break;
+                case 7:
+                    queryResultElement.textContent = "Executing query to display all fans with membership...";
+                    break;
+                case 8:
+                    queryResultElement.textContent = "Executing query to display all organizations...";
+                    break;
+                case 9:
+                    queryResultElement.textContent = "Executing query to display number of teams in the Spanish league...";
+                    break;
+                case 10:
+                    queryResultElement.textContent = "Executing query to display all teams that play in Spain...";
+                    break;
+                case 11:
+                    queryResultElement.textContent = "Executing query to display players that play in midfield...";
+                    break;
+                case 12:
+                    queryResultElement.textContent = "Executing query to get highest salary in Barcelona...";
+                    break;
+                case 13:
+                    queryResultElement.textContent = "Executing query to get coach of Atletico Madrid...";
+                    break;
+                case 14:
+                    queryResultElement.textContent = "Executing query to display all events...";
+                    break;
+                case 15:
+                    queryResultElement.textContent = "Executing query to display all matches...";
+                    break;
+                case 16:
+                    queryResultElement.textContent = "Executing query to display all training sessions...";
+                    break;
+                case 17:
+                    queryResultElement.textContent = "Executing query to get stats from players that played Match 1...";
+                    break;
+                case 18:
+                    queryResultElement.textContent = "Executing query to get coach for session 1...";
+                    break;
+                case 19:
+                    queryResultElement.textContent = "Executing query to display all stadiums...";
+                    break;
+                case 20:
+                    queryResultElement.textContent = "Executing query to get location and capacity of the first match...";
+                    break;
+                case 21:
+                    queryResultElement.textContent = "Executing query to order leagues by number of teams...";
+                    break;
+                case 22:
+                    queryResultElement.textContent = "Executing query to count members of every team...";
+                    break;
+                case 23:
+                    queryResultElement.textContent = "Executing query to get stadium with highest capacity...";
+                    break;
+                case 24:
+                    queryResultElement.textContent = "Executing query to get player awards sorted by type...";
+                    break;
+                case 25:
+                    queryResultElement.textContent = "Executing query to count number of transfers...";
+                    break;
+                case 26:
+                    queryResultElement.textContent = "Executing query for transfers from FCB to RM...";
+                    break;
+                case 27:
+                    queryResultElement.textContent = "Executing query for highest scoring player in Match 1...";
+                    break;
+                case 28:
+                    queryResultElement.textContent = "Executing query to list all merchandise...";
+                    break;
+                case 29:
+                    queryResultElement.textContent = "Executing query for highest award count player...";
+                    break;
+                case 30:
+                    queryResultElement.textContent = "Executing query for sponsor list...";
+                    break;
+                case 31:
+                    queryResultElement.textContent = "Executing query to calculate highest merchandise price...";
+                    break;
+                case 32:
+                    queryResultElement.textContent = "Executing query for merchandise...";
+                    break;
+                case 33:
+                    queryResultElement.textContent = "Executing query for highest shirt price team...";
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
